@@ -16,7 +16,7 @@ The uses are, as they say, limited only by your imagination. Try it and see, fee
 
 # Three things worth knowing
 
-*Back up your data.* The app does not provide guaranteed recovery if your phone is lost or damaged. Use Settings→Backup and keep a copy somewhere other than the phone.
+*Back up your data.* The app does not provide guaranteed recovery if your phone is lost or damaged. Use the backup options under Settings and keep a copy somewhere other than the phone.
 
 *History is temporary.* The history screen is deliberately a recovery mechanism for accidental edits, not a permanent record of how your entries changed.
 
@@ -26,7 +26,7 @@ The uses are, as they say, limited only by your imagination. Try it and see, fee
 
 On first run the app creates some plausible demonstration categories. You are of course free to edit these - use the three-dot menu at the top right of the main screen to go to the category list screen. The switches on this screen enable and disable categories. Disabling a category is pragmatically very similar to deleting it, but if you really want to fully delete a category you can disable it and then choose the delete option from the category's three-dot menu (which is greyed out for enabled categories to avoid accidents).
 
-The basic use of the app should otherwise be fairly straightforward and you will likely figure it out for yourself. Note that you must use the Settings→Backup option to perform backups at suitable intervals, otherwise you risk losing your notes. The most unusual aspect of the app is the way the history works - this is effectively a very safe if unconventional form of undo. Read on for more details on the various features.
+The basic use of the app should otherwise be fairly straightforward and you will likely figure it out for yourself. Note that you must use the Settings options to perform backups at suitable intervals, otherwise you risk losing your notes. The most unusual aspect of the app is the way the history works - this is effectively a very safe if unconventional form of undo. Read on for more details on the various features.
 
 # Main screen
 
@@ -100,21 +100,37 @@ This only affects the app's idea of "what day is it today" when it is deciding w
 
 ## Backup/restore
 
-Unless you have some other means of backing up your phone as a whole and have tested it works with this app's data, you are strongly advised to periodically use the Settings→Backup option to export your data to a file *and copy the file off your phone so you don't lose it if your phone is lost, stolen or damaged*.
+Unless you have some other means of backing up your phone as a whole and have tested it works with this app's data, you are strongly advised to periodically use the backup options under Settings to export your data to a file *and copy the file off your phone so you don't lose it if your phone is lost, stolen or damaged*.
 
-You can use Settings→Restore to restore a backup created via Settings→Backup. *This will destroy all the data currently held within the app.* The expectation is that if you are restoring a backup, something happened to your phone and you are setting things up fresh with a brand new installation of the app with no real data in yet.
+A backup includes disabled categories and their entries.
 
-The backup includes disabled categories and their entries.
+A backup does *not* include history, which is temporary by nature anyway. Restoring a backup also does *not* replace the history - this may give strange results if you are restoring a completely unrelated backup, but it offers some possibility of recovering from a mistake if you restore the wrong backup. "Strange" history entries after a restore will eventually disappear as time passes, but you may wish to explicitly clear the history using the "Clear all history" option under Settings.
 
-The backup does *not* include history, which is temporary by nature anyway. Restoring a backup also does *not* replace the history - this may give strange results if you are restoring a completely unrelated backup, but it offers some possibility of recovering from a mistake if you restore the wrong backup. "Strange" history entries after a restore will eventually disappear as time passes, but you may wish to explicitly clear the history using the settings screen.
-
-The backup file is a SQLite database. You can open it with various tools, including web-based SQLite viewers like [SQLite Viewer Web App](https://sqliteviewer.app). If you have privacy concerns, make sure to use a tool you trust and which will not take a copy of your data.
+A backup file is a SQLite database. You can open it with various tools, including web-based SQLite viewers like [SQLite Viewer Web App](https://sqliteviewer.app). If you have privacy concerns, make sure to use a tool you trust and which will not take a copy of your data.
 
 The app is still new and I suggest you verify your backups to be safe:
-* Keep older copies of the backup file, not just the most recent, and verify that the files look plausible as data accumulates. File sizes should generally increase over time.
-* Open the file and see if you can spot recent changes. Open the "entry" table and see if you can see your newest entries.
+* Keep older backups, not just the most recent, and verify that the files look plausible as data accumulates. File sizes should generally increase over time.
+* Open the backup and see if you can spot recent changes. Open the "entry" table and see if you can see your newest entries.
 
-Although I have not tried to test it myself, I believe that on versions of Android with "Auto Backup for Apps", this app's data may be included in the cloud backup. I have not taken steps to prevent this, since I understand it is opt-in and may be a worthwhile security/privacy trade-off for some people. As this is completely untested, please be very careful before relying on this to keep a useful backup - I strongly suggest you follow the manual backup process described above as well.
+Although I have not tried to test it myself, I believe that on versions of Android with "Auto Backup for Apps", this app's data may be included in the cloud backup. I have not taken steps to prevent this, since I understand it is opt-in and may be a worthwhile security/privacy trade-off for some people. As this is completely untested, please be very careful before relying on this to keep a useful backup - I strongly suggest you use the app's own backup options as well.
+
+### Manual backup and restore
+
+You can use Settings→Backup to create a backup manually. You get to choose where it is saved, and even if you have automated backup deletion enabled (see below), the manual backup will never be automatically deleted.
+
+You can use Settings→Restore to restore a backup, whether it was created using Settings→Backup or automatically. *This will destroy all the data currently held within the app.* The expectation is that if you are restoring a backup, something happened to your phone and you are setting things up fresh with a brand new installation of the app with no real data in yet.
+
+### Automated backups
+
+You can configure automated backups under Settings. 
+
+You must select a folder for the automated backups to be stored and grant the app permission to operate on it using the "Backup location" setting. You must also nominate a backup frequency under "Backup schedule".
+
+The "Backup schedule" setting also allows you to optionally have automatic backups removed once they reach a certain age. (Automatic removal happens only *after* a successful automatic backup, to avoid the risk of old backups gradually getting removed while no newer backups are being created to replace them.)
+
+The "View backup event log" option under Settings allows you to see what is happening with these automated backups, because they happen in the background and can't communicate their success or failure interactively. The app attempts to detect problems and will show a warning banner on the app's main screen if it finds one. You can also optionally enable a notification for failed backups. All this said, the app is still new and this feature is even newer, so please make sure you check every now and then that things are working correctly by examining the backup location directly to see if new files are being created.
+
+If an automated backup location is configured, whether or not a backup schedule is set, you have the option to trigger a backup to the configured location at any time using the "Backup now" option from the home screen's menu. These backups do not appear in the backup event log (because the app can tell you immediately if the backup succeeded or failed) but they are eligible for automatic backup deletion if this is enabled.
 
 ## Export data
 
