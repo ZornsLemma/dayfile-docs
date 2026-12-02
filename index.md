@@ -100,7 +100,7 @@ This only affects the app's idea of "what day is it today" when it is deciding w
 
 ## Backup/restore
 
-Unless you have some other means of backing up your phone as a whole and have tested it works with this app's data, you are strongly advised to periodically use the backup options under Settings to export your data to a file *and copy the file off your phone so you don't lose it if your phone is lost, stolen or damaged*.
+Unless you have some other means of backing up your phone as a whole and have tested it works with this app's data, you are strongly advised to use the backup options under Settings to export your data to a file regularly *and copy the file off your phone so you don't lose it if your phone is lost, stolen or damaged*.
 
 A backup includes disabled categories and their entries.
 
@@ -122,15 +122,15 @@ You can use Settings→Restore to restore a backup, whether it was created using
 
 ### Automated backups
 
-You can configure automated backups under Settings. 
+You can configure automated backups under Settings.
 
-You must select a folder for the automated backups to be stored and grant the app permission to operate on it using the "Backup location" setting. You must also nominate a backup frequency under "Backup schedule".
+You must select a folder for the automated backups to be stored in and grant the app permission to operate on it using the "Backup location" setting. You must also nominate a backup frequency under "Backup schedule".
 
 The "Backup schedule" setting also allows you to optionally have automatic backups removed once they reach a certain age. (Automatic removal happens only *after* a successful automatic backup, to avoid the risk of old backups gradually getting removed while no newer backups are being created to replace them.)
 
-The "View backup event log" option under Settings allows you to see what is happening with these automated backups, because they happen in the background and can't communicate their success or failure interactively. The app attempts to detect problems and will show a warning banner on the app's main screen if it finds one. You can also optionally enable a notification for failed backups. All this said, the app is still new and this feature is even newer, so please make sure you check every now and then that things are working correctly by examining the backup location directly to see if new files are being created.
+The "View backup event log" option under Settings allows you to see what is happening with these automated backups, because they happen in the background and can't communicate their success or failure interactively. The app attempts to detect problems and will show a warning banner on its main screen if it finds one. You can also optionally enable a notification for failed backups. All this said, the app is still new and this feature is even newer, so please make sure you check occasionally that things are working correctly by examining the backup location directly to see if new files are being created.
 
-If an automated backup location is configured, whether or not a backup schedule is set, you have the option to trigger a backup to the configured location at any time using the "Backup now" option from the home screen's menu. These backups do not appear in the backup event log (because the app can tell you immediately if the backup succeeded or failed) but they are eligible for automatic backup deletion if this is enabled.
+If an automated backup location is configured, whether or not a backup schedule is set, you have the option to trigger a backup to the configured location at any time using the "Backup now" option from the home screen's menu. These backups do not appear in the backup event log (because the app can tell you directly if the backup succeeded or failed) but they are eligible for automatic backup deletion if this is enabled.
 
 ## Export data
 
@@ -142,7 +142,7 @@ There is no way to re-import a CSV file into the app. An exported CSV file serve
 
 ## History retention
 
-As noted elsewhere, the app's history is intended to allow undoing accidental edits, not as a permanent record of how the entries evolved over time. The "Keep history for..." setting allows you to control how long each change is recorded in the history - by default, this is 7 days. 
+As noted elsewhere, the app's history is intended to allow undoing accidental edits, not as a permanent record of how the entries evolved over time. The "Keep history for..." setting allows you to control how long each change is recorded in the history - by default, this is 7 days.
 
 Setting this to 0 will cause the history to be cleared when the app is re-entered after 10 minutes in the background.
 
