@@ -144,7 +144,7 @@ There is no way to re-import a CSV file into the app. An exported CSV file serve
 
 As noted elsewhere, the app's history is intended to allow undoing accidental edits, not as a permanent record of how the entries evolved over time. The "Keep history for..." setting allows you to control how long each change is recorded in the history - by default, this is 7 days.
 
-Setting this to 0 will cause the history to be cleared when the app is re-entered after 10 minutes in the background.
+Setting this to "Briefly" will cause the history to be cleared when the app is re-entered after 10 minutes in the background.
 
 The "Clear all history" option allows the history be explicitly cleared. It will be disabled if there is no history.
 
@@ -154,7 +154,7 @@ The date/time of the change is what matters, not the date of the entry. For exam
 
 The app works entirely offline. Backups are your responsibility, as is protecting access to those backups by anyone you don't want to see them.
 
-If you have very stringent privacy or security requirements - for example, you are at risk of a technically sophisticated opponent seizing your device and examining it - you should not be using this app for anything sensitive. The internal SQLite databases may retain data even after it is no longer visible through the app itself. This point applies to all data, but in particular you should not rely on the precise timing of the history wiping, even with a setting of zero days. Even if the app does wipe the history, it may remain internally present in the history database.
+If you have very stringent privacy or security requirements - for example, you are at risk of a technically sophisticated opponent seizing your device and examining it - you should not be using this app for anything sensitive. The internal SQLite databases may retain data even after it is no longer visible through the app itself. This point applies to all data, but in particular you should not rely on the precise timing of the history wiping, even with a setting of "Briefly". Even if the app does wipe the history, it may remain internally present in the history database.
 
 No encryption is used beyond whatever your device provides itself.
 
